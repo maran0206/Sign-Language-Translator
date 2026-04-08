@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-04-07T15:51:45.640203",
+  "model_config": {
+    "vocab_size": 9,
+    "sequence_length": 30,
+    "batch_size": 16,
+    "epochs": 30,
+    "learning_rate": 0.001
+  },
+  "final_metrics": {
+    "train_accuracy": 0.19207316637039185,
+    "train_loss": 2.007873058319092,
+    "val_accuracy": 0.09756097197532654,
+    "val_loss": 2.001054286956787
+  },
+  "training_completed": true,
+  "test_metrics": {
+    "loss": 2.068687677383423,
+    "compile_metrics": 0.1190476194024086,
+    "test_samples": 42
+  }
+}

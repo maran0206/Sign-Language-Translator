@@ -1,0 +1,23 @@
+# Core dependencies
+opencv-python>=4.5.0
+mediapipe>=0.10.0
+numpy>=1.21.0
+
+# Deep Learning (TensorFlow option)
+tensorflow>=2.10.0
+
+# Alternative: PyTorch (uncomment if using PyTorch instead)
+# torch>=1.13.0
+# torchvision>=0.14.0
+
+# Web Framework
+fastapi>=0.95.0
+uvicorn[standard]>=0.21.0
+python-multipart>=0.0.6
+
+# Text-to-Speech
+pyttsx3>=2.90
+
+# Utilities
+python-dotenv>=1.0.0
+pydantic>=1.10.0

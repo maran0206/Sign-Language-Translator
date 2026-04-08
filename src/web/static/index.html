@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISL Translator Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div class="container">
+        <header>
+            <h1>Indian Sign Language Translator</h1>
+            <div class="status-indicator" id="status-indicator">
+                <span class="status-dot" id="status-dot"></span>
+                <span id="status-text">Disconnected</span>
+            </div>
+        </header>
+
+        <main id="main-content">
+            <div class="video-section">
+                <div class="video-container">
+                    <video id="video-feed" autoplay muted></video>
+                    <canvas id="landmark-overlay"></canvas>
+                    <div class="video-controls">
+                        <button id="start-btn" class="control-btn primary" aria-label="Start translation session">
+                            <span class="btn-icon">▶</span>
+                            Start
+                        </button>
+                        <button id="stop-btn" class="control-btn secondary" aria-label="Stop translation session" disabled>
+                            <span class="btn-icon">⏹</span>
+                            Stop
+                        </button>
+                        <button id="settings-btn" class="control-btn" aria-label="Open settings">
+                            <span class="btn-icon">⚙</span>
+                            Settings
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="translation-section">
+                <div class="translation-display" id="translation-display">
+                    <div class="translation-text" id="translation-text" role="region" aria-live="polite" aria-label="Translation output">
+                        Ready to translate...
+                    </div>
+                    <div class="confidence-indicator" id="confidence-indicator">
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" id="confidence-fill"></div>
+                        </div>
+                        <span class="confidence-text" id="confidence-text">0%</span>
+                    </div>
+                </div>
+                
+                <div class="translation-history" id="translation-history">
+                    <h3>Translation History</h3>
+                    <div class="history-list" id="history-list" role="log" aria-label="Translation history">
+                        <!-- History items will be added here -->
+                    </div>
+                    <button id="clear-history-btn" class="control-btn secondary">Clear History</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Settings Modal -->
+        <div class="modal" id="settings-modal" role="dialog" aria-labelledby="settings-title" aria-hidden="true">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="settings-title">Settings</h2>
+                    <button class="close-btn" id="close-settings" aria-label="Close settings">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="setting-group">
+                        <label for="font-size-slider">Font Size</label>
+                        <input type="range" id="font-size-slider" min="16" max="48" value="24" aria-describedby="font-size-value">
+                        <span id="font-size-value">24px</span>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <label for="confidence-threshold">Confidence Threshold</label>
+                        <input type="range" id="confidence-threshold" min="0.5" max="1.0" step="0.1" value="0.7" aria-describedby="confidence-value">
+                        <span id="confidence-value">70%</span>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <label>
+                            <input type="checkbox" id="enable-audio" checked>
+                            Enable Audio Output
+                        </label>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <label>
+                            <input type="checkbox" id="high-contrast">
+                            High Contrast Mode
+                        </label>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <label>
+                            <input type="checkbox" id="show-landmarks" checked>
+                            Show Landmark Overlay
+                        </label>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <label>
+                            <input type="checkbox" id="show-confidence" checked>
+                            Show Confidence Indicator
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="save-settings" class="control-btn primary">Save Settings</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Error Modal -->
+        <div class="modal" id="error-modal" role="dialog" aria-labelledby="error-title" aria-hidden="true">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="error-title">Error</h2>
+                    <button class="close-btn" id="close-error" aria-label="Close error dialog">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p id="error-message"></p>
+                </div>
+                <div class="modal-footer">
+                    <button id="dismiss-error" class="control-btn primary">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
